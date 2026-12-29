@@ -1,41 +1,27 @@
+<div align="center">
+
+<img src="https://github.com/iblamemateus/youngshell/blob/main/logo.png" alt="YoungShell logo" width="560" />
+
 # YoungShell ⚡
 
-YoungShell is a lightweight CLI reverse shell payload generator with an integrated TCP listener. Run `ruby youngshell.rb --help` to view all available options.
+Lightweight CLI reverse shell payload generator with an integrated TCP listener.
 
-## Interface
+</div>
 
-```text
+## Overview
 
-  __      __                                        _____    __                  __  __
- /$$     /$$                                       /$$$$$$  /$$                 /$$ /$$
-|  $$   /$$/                                      /$$__  $$| $$                | $$| $$
- \  $$ /$$//$$$$$$  /$$   /$$ /$$$$$$$   /$$$$$$ | $$  \__/| $$$$$$$   /$$$$$$ | $$| $$
-  \  $$$$//$$__  $$| $$  | $$| $$__  $$ /$$__  $$|  $$$$$$ | $$__  $$ /$$__  $$| $$| $$
-   \  $$/| $$  \ $$| $$  | $$| $$  \ $$| $$  \ $$ \____  $$| $$  \ $$| $$$$$$$$| $$| $$
-    | $$ | $$  | $$| $$  | $$| $$  | $$| $$  | $$ /$$  \ $$| $$  | $$| $$_____/| $$| $$
-    | $$ |  $$$$$$/|  $$$$$$/| $$  | $$|  $$$$$$$|  $$$$$$/| $$  | $$|  $$$$$$$| $$| $$
-    |__/  \______/  \______/ |__/  |__/ \____  $$ \______/ |__/  |__/ \_______/|__/|__/     v1.0
-                                        /$$  \ $$
-                                       |  $$$$$$/
-                                        \______/   A fast and comprehensive reverse shell payload generator.
-                                        
-Usage: ruby youngshell.rb [options]
-    -i, --ip IP                      Attacker IP address
-    -P, --port PORT                  Port to listen on
-    -p, --platform PLAT              Platform to use (default: python)
-    -o, --output DIR                 Output directory
-    -l, --listen                     Generate file and start listener
-        --list                       List platforms
-    -h, --help                       Help
+YoungShell is a compact Ruby CLI tool for generating reverse shell payloads and handling incoming TCP sessions in authorized lab environments.
 
-```
+- **Platforms:** Ruby, Python, Perl, Go, Bash, Lua and PowerShell (with platform-aware shell handling where applicable)
+- **Listener:** Threaded TCP server with `TCP_NODELAY`, `Mutex`-guarded output, and `Ctrl+C` handling
 
-## Install
+## Installation
 
 Requirements:
+
 - Ruby 3.x
 - Git
-- Internet access
+- Internet access (for cloning)
 
 ```bash
 git clone https://github.com/iblamemateus/youngshell.git
@@ -43,8 +29,16 @@ cd youngshell
 ruby youngshell.rb --help
 ```
 
+Example workflow:
+
+```bash
+ruby youngshell.rb --list
+ruby youngshell.rb -i 192.0.2.10 -P 4444 -p python -l
+```
+
 ## Screenshot
-![screenshot](https://github.com/iblamemateus/youngshell/blob/main/example.png)
+
+![YoungShell session screenshot](https://github.com/iblamemateus/youngshell/blob/main/example.png)
 
 ## Disclaimer
 
