@@ -156,7 +156,10 @@ OptionParser.new do |opts|
   opts.on("-o", "--output DIR", "Output directory") { |v| options[:output] = v }
   opts.on("-l", "--listen", "Generate file and start listener") { options[:listen] = true }
   opts.on("--list", "List platforms") do
-    puts YoungShellTemplates::ITEMS.keys
+    platforms = YoungShellTemplates::ITEMS.keys.map(&:to_s).join(", ")
+    UI.print_status <<~EOF
+  Available platforms: #{platforms}
+  EOF
     exit 0
   end
   opts.on("-h", "--help", "Help") do
